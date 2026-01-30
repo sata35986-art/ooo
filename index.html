@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>សារភាពស្នេហ៍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #ffe6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffccd5 0%, #ffb3c6 100%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ff4d94;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #ff4d94;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .heart {
+            color: #ff4d94;
+            font-size: 2rem;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .message {
+            background-color: #fff0f7;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #ff4d94;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #660033;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.1);
+        }
+        
+        .question {
+            font-size: 1.5rem;
+            color: #cc0066;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            background-color: #3d8b40;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .no-btn {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+        
+        .no-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .heart-float {
+            position: absolute;
+            font-size: 20px;
+            color: #ff4d94;
+            opacity: 0.7;
+            animation: float 5s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .buttons {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>សារភាពស្នេហ៍ <span class="heart">❤️</span></h1>
+            <p>ពីចិត្តមួយដែលពោរពេញទៅដោយសេចក្តីស្រឡាញ់</p>
+        </div>
+        
+        <div class="message">
+            <p>Message to my cr </p>
+            <p>you know when i'm with you i'm very happy </p>
+            <p>you're the ways that make me happy and have feel enough/</p>
+            <p>writing by student IT name yukk</p>
+        </div>
+        
+        <div class="question">
+            so can you be my girl?
+        </div>
+        
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">yes ✔</button>
+            <button class="btn no-btn" id="noBtn">no= ✘</button>
+        </div>
+        
+        <div class="footer">
+            <p>ផ្ញើជាមួយសេចក្តីស្រឡាញ់ពីចិត្ត</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            // Create floating hearts
+            function createHearts() {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-float');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }
+            }
+            
+            // Create hearts periodically
+            setInterval(createHearts, 500);
+            
+            // Initial hearts
+            createHearts();
+            
+            // Yes button click - redirect to YouTube
+            yesBtn.addEventListener('click', function() {
+                // Create celebration effect
+                for (let i = 0; i < 50; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-float');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    heart.style.animationDelay = '0s';
+                    heart.style.color = '#4CAF50';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }
+                
+                // Change button text and show message
+                yesBtn.textContent = 'tank you oun sml i love u! ❤️';
+                yesBtn.style.backgroundColor = '#ff4d94';
+                yesBtn.style.fontSize = '1.2rem';
+                yesBtn.style.padding = '15px 20px';
+                
+                // Redirect to YouTube after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'https://youtu.be/TsCXMRVAnVE?si=bDpFTrVk_t9Rd5N5'; // Rick Astley - Never Gonna Give You Up
+                }, 2000);
+            });
+            
+            // No button mouseover - make it run away
+            noBtn.addEventListener('mouseover', function() {
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // Calculate random position within container
+                const maxX = containerRect.width - btnRect.width - 20;
+                const maxY = containerRect.height - btnRect.height - 20;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                // Move the button to random position
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                
+                // Change text sometimes
+                const texts = ['មិនយល់ស្រប ✘', 'ប្រាកដហើយ?', 'សាកល្បងម្តងទៀត?', 'អត់ទេ!', 'ចុច Yes ទៅ!'];
+                const randomText = texts[Math.floor(Math.random() * texts.length)];
+                noBtn.textContent = randomText;
+                
+                // Increase font size of yes button
+                yesBtn.style.fontSize = (parseInt(getComputedStyle(yesBtn).fontSize) + 2) + 'px';
+            });
+            
+            // No button click - try to prevent but still allow click
+            noBtn.addEventListener('click', function() {
+                // Move the button quickly
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                const maxX = containerRect.width - btnRect.width - 20;
+                const maxY = containerRect.height - btnRect.height - 20;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                
+                // Show message
+                alert('អូ! អ្នកចុចបានសំរេច! ប៉ុន្តែសូមព្យាយាមចុចលើប៊ូតុង "យល់ស្រប" វិញម្តង!');
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+</body>
+</html>
